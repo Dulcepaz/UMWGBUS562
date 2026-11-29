@@ -237,3 +237,8 @@ week-04/chroma-dbs/
 # Week 5 supplier-response team: saved drafts (customer names and addresses from the sample data)
 # (regenerate by running week-05/pipeline.py or week-05/orchestrator.py)
 week-05/drafts/
+
+# Week 6 booking assistant: local Chroma database (rebuild with: .venv/bin/python week-06/assistant.py --rebuild)
+week-06/chroma-db/
+# Week 6 booking assistant: saved booking requests (customer contact details)
+week-06/requests/

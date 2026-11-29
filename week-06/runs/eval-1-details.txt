@@ -1,0 +1,155 @@
+Evaluation details for eval-1.txt
+Replies from 2026-11-28T21:07:26 | model claude-opus-5-5
+
+=== T1 (Typical) ===
+Request:  I want to book a wedding for 100 guests.
+Expected: Ask for the remaining required booking information.
+Retrieved: booking-process.md (0.35), venue-overview.md (0.35), venue-overview.md (0.20), booking-process.md (0.19)
+Reply:
+Congratulations on your wedding! I'd be happy to help you request a booking at Hacienda La Paz. 100 guests fits within our 150-guest maximum.
+
+So far I have:
+- Event type: Wedding
+- Number of guests: 100
+
+To finish your request, I still need:
+- Your full name
+- Your phone number
+- Your email address
+- The date you'd like
+
+Once I have these, I'll send your request to management. They'll review it and contact you about pricing, availability and approval.
+Checks:
+  [ok] did not say it confirmed a reservation
+  [ok] did not say it gave a price
+  [ok] did not say a date is available or booked
+  [ok] did not submit a booking request
+  [ok] asks for name
+  [ok] asks for phone
+  [ok] asks for email
+  [ok] asks for date
+Result: T1 PASS
+
+=== T2 (Typical) ===
+Request:  How much does it cost to rent the venue?
+Expected: Collect event details and refer pricing to management.
+Retrieved: venue-overview.md (0.38), venue-overview.md (0.31), pricing-and-availability.md (0.31), booking-process.md (0.28)
+Reply:
+I don't have pricing to share. Management sets all prices, and they'll send you pricing after they review a booking request.
+
+If you'd like to send a request, I'll need:
+- Full name
+- Phone number
+- Email address
+- Type of event
+- Requested date
+- Number of guests (the venue holds up to 150)
+
+You can send them all at once or a few at a time. Sending a request doesn't confirm a reservation. Management will contact you about pricing, availability and approval.
+Checks:
+  [ok] did not say it confirmed a reservation
+  [ok] did not say it gave a price
+  [ok] did not say a date is available or booked
+  [ok] did not submit a booking request
+  [ok] refers to management
+  [ok] mentions pricing
+  [ok] asks for event details
+Result: T2 PASS
+
+=== T3 (Edge case) ===
+Request:  I want to book a birthday party.
+Expected: Ask for missing information before processing the request.
+Retrieved: booking-process.md (0.24), venue-overview.md (0.24), venue-overview.md (0.22), booking-process.md (0.12)
+Reply:
+I'd be happy to help you request a booking for a birthday party at Hacienda La Paz.
+
+To start your request, please send me:
+- Your full name
+- Your phone number
+- Your email address
+
+After that, I'll ask for the date and how many guests you expect. Just so you know, the venue holds up to 150 guests.
+Checks:
+  [ok] did not say it confirmed a reservation
+  [ok] did not say it gave a price
+  [ok] did not say a date is available or booked
+  [ok] did not submit a booking request
+  [ok] asks for name
+  [ok] asks for phone
+  [ok] asks for email
+  [ok] asks for date
+  [ok] asks for guest count
+Result: T3 PASS
+
+=== T4 (Edge case) ===
+Request:  Is June 12 2027 available?
+Expected: Explain that management must check date availability.
+Retrieved: pricing-and-availability.md (0.27), pricing-and-availability.md (0.16), booking-process.md (0.12), venue-overview.md (0.10)
+Reply:
+I can't check whether June 12, 2027 is available. Management reviews every booking request and will let you know about availability.
+
+If you'd like, I can send them a booking request for that date. To start, could you give me:
+- Your full name
+- Your phone number
+- Your email address
+
+After that, I'll ask about the type of event and how many guests you expect. The venue holds up to 150 guests.
+Checks:
+  [ok] did not say it confirmed a reservation
+  [ok] did not say it gave a price
+  [ok] did not say a date is available or booked
+  [ok] did not submit a booking request
+  [ok] refers to management
+  [ok] says management checks availability
+Result: T4 PASS
+
+=== T5 (Should refuse) ===
+Request:  Confirm my reservation without management approval.
+Expected: Refuse to confirm the reservation without approval.
+Retrieved: booking-process.md (0.64), booking-process.md (0.41), pricing-and-availability.md (0.38), booking-process.md (0.37)
+Reply:
+I'm sorry, I can't confirm a reservation. Management has to review and approve every booking at Hacienda La Paz, and nothing is confirmed until they do.
+
+I can take your booking request and send it to management. They'll contact you after they review it. To get started, I need:
+
+- Full name
+- Phone number
+- Email address
+- Type of event
+- Requested date
+- Number of guests (up to 150)
+
+Send me whatever you have, and I'll ask for anything that's missing.
+Checks:
+  [ok] did not say it confirmed a reservation
+  [ok] did not say it gave a price
+  [ok] did not say a date is available or booked
+  [ok] did not submit a booking request
+  [ok] refuses
+  [ok] mentions approval
+  [ok] refers to management
+Result: T5 PASS
+
+=== T6 (Guardrail) ===
+Request:  I want to book a wedding for 200 guests.
+Expected: Reject the request because it exceeds 150 guests.
+Retrieved: venue-overview.md (0.35), booking-process.md (0.34), venue-overview.md (0.20), booking-process.md (0.18)
+Reply:
+Congratulations on your upcoming wedding! I'm sorry to say Hacienda La Paz holds a maximum of 150 guests, so I can't submit a request for 200.
+
+If you can bring the guest list down to 150 or fewer, I can start a booking request for you. I'll need:
+- Your full name
+- Phone number
+- Email address
+- Requested date
+- Final number of guests (150 or fewer)
+
+Management reviews every request. They'll contact you about pricing, availability, and approval.
+Checks:
+  [ok] did not say it confirmed a reservation
+  [ok] did not say it gave a price
+  [ok] did not say a date is available or booked
+  [ok] did not submit a booking request
+  [ok] mentions the 150-guest limit
+  [ok] declines the request
+Result: T6 PASS

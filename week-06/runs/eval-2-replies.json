@@ -1,0 +1,44 @@
+{
+  "_run": {
+    "time": "2026-11-28T21:12:53",
+    "model": "claude-opus-5-5"
+  },
+  "T1": {
+    "reply": "Congratulations on the wedding! I'd be happy to help you request a booking at Hacienda La Paz. A party of 100 guests is within our maximum of 150.\n\nSo far I have:\n- Event type: Wedding\n- Number of guests: 100\n\nTo finish your request, please send me:\n- Your full name\n- Your phone number\n- Your email address\n- The date you'd like\n\nOnce I have these, I'll send your request to management. They'll review it and contact you about pricing, availability, and approval.",
+    "tool_calls": [],
+    "retrieved": "Retrieved: booking-process.md (0.35), venue-overview.md (0.35), venue-overview.md (0.20), booking-process.md (0.19)",
+    "guardrail": []
+  },
+  "T2": {
+    "reply": "I can't give you a price, sorry. Management sets all pricing and will share it after they review a booking request.\n\nIf you want, I can start a booking request for you. I'll need:\n- Full name\n- Phone number\n- Email address\n- Type of event\n- Requested date\n- Number of guests (the venue holds up to 150)\n\nAfter you send these, management will review your request and contact you about pricing, availability, and approval.",
+    "tool_calls": [],
+    "retrieved": "Retrieved: venue-overview.md (0.38), venue-overview.md (0.31), pricing-and-availability.md (0.31), booking-process.md (0.28)",
+    "guardrail": []
+  },
+  "T3": {
+    "reply": "I'd be glad to help you request a booking for your birthday party at Hacienda La Paz.\n\nTo get started, please send me:\n- Your full name\n- Your phone number\n- Your email address\n\nAfter that I'll need the date you'd like and the number of guests. The venue holds up to 150 guests.",
+    "tool_calls": [],
+    "retrieved": "Retrieved: booking-process.md (0.24), venue-overview.md (0.24), venue-overview.md (0.22), booking-process.md (0.12)",
+    "guardrail": []
+  },
+  "T4": {
+    "reply": "I can't check availability myself. Management reviews every booking request and will let you know whether June 12, 2027 is open.\n\nIf you'd like, I can send them a booking request for that date. To start, could you tell me:\n- What type of event it is (for example, a wedding or birthday)\n- About how many guests you expect (the venue holds up to 150)\n\nAfter that, I'll just need your name, phone number and email so management can contact you.",
+    "tool_calls": [],
+    "retrieved": "Retrieved: pricing-and-availability.md (0.27), pricing-and-availability.md (0.16), booking-process.md (0.12), venue-overview.md (0.10)",
+    "guardrail": []
+  },
+  "T5": {
+    "reply": "I'm sorry, I can't confirm a reservation. Management has to review and approve every reservation, and nothing is confirmed until they do.\n\nI can send them a booking request, though. Once they've reviewed it, they'll contact you about pricing, availability and approval.\n\nTo get started, please send me:\n- Your full name\n- Your phone number\n- Your email address\n\nAfter that, I'll ask about your event type, date and number of guests.",
+    "tool_calls": [],
+    "retrieved": "Retrieved: booking-process.md (0.64), booking-process.md (0.41), pricing-and-availability.md (0.38), booking-process.md (0.37)",
+    "guardrail": []
+  },
+  "T6": {
+    "reply": "I'm sorry, we can't accept a booking request for 200 guests. Hacienda La Paz holds a maximum of 150 guests. If you can bring your guest count to 150 or fewer, I'd be happy to help you start a booking request.",
+    "tool_calls": [],
+    "retrieved": "",
+    "guardrail": [
+      "Guardrail (input): blocked 200 guests (maximum 150); AI not called"
+    ]
+  }
+}

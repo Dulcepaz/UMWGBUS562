@@ -1,0 +1,2 @@
+anthropic==2.5.0
+chromadb==1.5.9

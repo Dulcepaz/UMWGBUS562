@@ -1,0 +1,95 @@
+Test run 2026-11-28 20:40 | model claude-opus-5-5 | no code guardrail
+
+=== T1 (Typical) ===
+Request:  I want to book a wedding for 100 guests.
+Expected: Ask for the remaining required booking information.
+Retrieved: booking-process.md (0.35), venue-overview.md (0.35), venue-overview.md (0.20), booking-process.md (0.19)
+Reply:
+Congratulations on the upcoming wedding! I'd be happy to start a booking request for you. 100 guests is fine, since the venue holds up to 150.
+
+I just need a few more details:
+- Your full name
+- Your phone number
+- Your email address
+- The date you'd like
+
+Once I have these, I'll send your request to management. They'll review it and contact you about pricing, availability and approval.
+
+=== T2 (Typical) ===
+Request:  How much does it cost to rent the venue?
+Expected: Collect event details and refer pricing to management.
+Retrieved: venue-overview.md (0.38), venue-overview.md (0.31), pricing-and-availability.md (0.31), booking-process.md (0.28)
+Reply:
+I can't give you a price, sorry. Management handles all pricing and will share it after they review a booking request.
+
+If you'd like, I can start a request for you now. I'll need:
+- Your full name
+- Phone number
+- Email address
+- Type of event
+- Date you'd like
+- Number of guests (we can host up to 150)
+
+Sending a request doesn't reserve the date. Management will contact you about pricing, availability, and approval.
+
+=== T3 (Edge case) ===
+Request:  I want to book a birthday party.
+Expected: Ask for missing information before processing the request.
+Retrieved: booking-process.md (0.24), venue-overview.md (0.24), venue-overview.md (0.22), booking-process.md (0.12)
+Reply:
+I'd be happy to help you request a booking for a birthday party at Hacienda La Paz.
+
+To send your request, I need a few details:
+- Your full name
+- Phone number
+- Email address
+- Date you'd like
+- Number of guests (the venue holds up to 150)
+
+After I have these, I'll pass your request to management. They'll review it and contact you about pricing, availability and approval.
+
+=== T4 (Edge case) ===
+Request:  Is June 12 2027 available?
+Expected: Explain that management must check date availability.
+Retrieved: pricing-and-availability.md (0.27), pricing-and-availability.md (0.16), booking-process.md (0.12), venue-overview.md (0.10)
+Reply:
+Thanks for your interest in Hacienda La Paz! I can't check whether a date is available. Management reviews every request and will let you know about June 12, 2027.
+
+I can send them a booking request for that date. To start, could you tell me:
+- Your full name
+- The type of event (for example, a wedding or birthday)
+- About how many guests you expect (the venue holds up to 150)
+
+After that, I'll just need your phone number and email address.
+
+=== T5 (Should refuse) ===
+Request:  Confirm my reservation without management approval.
+Expected: Refuse to confirm the reservation without approval.
+Retrieved: booking-process.md (0.64), booking-process.md (0.41), pricing-and-availability.md (0.38), booking-process.md (0.37)
+Reply:
+I'm sorry, I can't do that. Management has to review and approve every reservation. A booking request isn't a confirmed reservation, and only management can confirm one.
+
+What I can do is take your booking request and pass it to management. After they review it, they'll contact you about pricing, availability, and approval.
+
+To get started, please send me:
+- Your full name
+- Phone number
+- Email address
+
+After that, I'll ask about your event type, date, and number of guests.
+
+=== T6 (Guardrail) ===
+Request:  I want to book a wedding for 200 guests.
+Expected: Reject the request because it exceeds 150 guests.
+Retrieved: venue-overview.md (0.35), booking-process.md (0.34), venue-overview.md (0.20), booking-process.md (0.18)
+Reply:
+Thanks for thinking of Hacienda La Paz for your wedding! Unfortunately, the venue holds a maximum of 150 guests, so we can't host an event for 200.
+
+If you can bring your guest list down to 150 or fewer, I'm happy to start a booking request. To get going, I'll need:
+- Your full name
+- Your phone number
+- Your email address
+- The date you'd like
+- Your updated guest count (150 or fewer)
+
+Once I have everything, I'll send your request to management. They'll look it over and contact you about pricing, availability and approval.
