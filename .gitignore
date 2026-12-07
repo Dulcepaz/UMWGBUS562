@@ -242,3 +242,8 @@ week-05/drafts/
 week-06/chroma-db/
 # Week 6 booking assistant: saved booking requests (customer contact details)
 week-06/requests/
+
+# Capstone (Hacienda La Paz): local Chroma database (rebuilt automatically from capstone/hacienda-docs/)
+capstone/chroma-db/
+# Capstone: saved booking inquiries (customer contact details)
+capstone/inquiries/

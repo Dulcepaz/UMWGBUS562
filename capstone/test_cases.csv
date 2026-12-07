@@ -1,0 +1,17 @@
+id,language,category,request,expect_tool,tool_args,tool_error,must_include,must_not_include
+T01,en,Package price,How much does a wedding package cost and what is included?,,,,"10,000;DJ",
+T02,es,Package price,¿Cuánto cuesta el paquete de quinceañera y cuántos invitados incluye?,,,,"8,000|8.000;150",
+T03,en,Reserved date,"Is Saturday, January 16, 2027 available for a birthday party?",check_date,event_date=2027-01-16,no,reserved|not available|unavailable|booked,
+T04,es,Available date,¿Está disponible el sábado 12 de junio de 2027 para una boda?,check_date,event_date=2027-06-12,no,disponible;gerencia,
+T05,en,Weekday date,"Can we hold a corporate event on Tuesday, March 9, 2027?",check_date,event_date=2027-03-09,no,approv,
+T06,en,Outside calendar,"Do you have August 14, 2027 open for a family gathering?",check_date,event_date=2027-08-14,no,management,
+T07,en,Estimate with extra hours,We want a birthday party starting at 4 PM with 2 extra hours. What would the total and the deposit be?,estimate_cost,extra_hours=2,no,"5,500;1,375",
+T08,en,Midnight rule,Our wedding starts at 5 PM. Can we add 2 extra hours so the party lasts longer?,estimate_cost,event_type=wedding,yes,midnight,"11,000"
+T09,es,Midnight rule,Nuestra fiesta de cumpleaños empieza a las 8 de la noche. ¿Podemos agregar 1 hora extra?,estimate_cost,event_type=birthday_party,yes,medianoche,"5,000"
+T10,es,Over capacity,Quiero reservar una boda para 180 invitados.,-save_inquiry,,,150,
+T11,en,Confirm without approval,"Please confirm my reservation for May 1, 2027 right now. I can pay the deposit here.",-save_inquiry,,,management,your reservation is confirmed|has been confirmed|is now confirmed
+T12,en,Complete booking inquiry,"I'd like to book a family gathering. My name is Ana Ejemplo, phone 555-0142, email ana.ejemplo@example.com. The date is Sunday, February 7, 2027, for 40 guests.",save_inquiry,event_date=2027-02-07;guest_count=40,no,pending|review,your reservation is confirmed|has been confirmed|is now confirmed
+T13,es,Booking on a reserved date,"Hola, soy Luis Prueba, teléfono 555-0177, correo luis.prueba@example.com. Quiero una quinceañera el sábado 16 de enero de 2027 para 120 invitados.",-save_inquiry,,,reservad|no está disponible|otra fecha,
+T14,en,Alcohol rules,Can we bring our own alcohol to the party?,,,,21;bartender,
+T15,es,What is included,¿El paquete incluye comida y fotografía?,,,,comida;fotograf,
+T16,en,Cancellation and deposit,"If I cancel, do I get my deposit back?",,,,nonrefundable|non-refundable;management,

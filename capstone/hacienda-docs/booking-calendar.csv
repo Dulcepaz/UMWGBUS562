@@ -1,0 +1,182 @@
+date,day,status,notes
+2027-01-01,Friday,available,Preliminary availability; management approval required
+2027-01-02,Saturday,available,Preliminary availability; management approval required
+2027-01-03,Sunday,available,Preliminary availability; management approval required
+2027-01-04,Monday,special_request,Weekday; management approval required
+2027-01-05,Tuesday,special_request,Weekday; management approval required
+2027-01-06,Wednesday,special_request,Weekday; management approval required
+2027-01-07,Thursday,special_request,Weekday; management approval required
+2027-01-08,Friday,available,Preliminary availability; management approval required
+2027-01-09,Saturday,available,Preliminary availability; management approval required
+2027-01-10,Sunday,available,Preliminary availability; management approval required
+2027-01-11,Monday,special_request,Weekday; management approval required
+2027-01-12,Tuesday,special_request,Weekday; management approval required
+2027-01-13,Wednesday,special_request,Weekday; management approval required
+2027-01-14,Thursday,special_request,Weekday; management approval required
+2027-01-15,Friday,available,Preliminary availability; management approval required
+2027-01-16,Saturday,reserved,Fictional existing reservation
+2027-01-17,Sunday,available,Preliminary availability; management approval required
+2027-01-18,Monday,special_request,Weekday; management approval required
+2027-01-19,Tuesday,special_request,Weekday; management approval required
+2027-01-20,Wednesday,special_request,Weekday; management approval required
+2027-01-21,Thursday,special_request,Weekday; management approval required
+2027-01-22,Friday,available,Preliminary availability; management approval required
+2027-01-23,Saturday,available,Preliminary availability; management approval required
+2027-01-24,Sunday,available,Preliminary availability; management approval required
+2027-01-25,Monday,special_request,Weekday; management approval required
+2027-01-26,Tuesday,special_request,Weekday; management approval required
+2027-01-27,Wednesday,special_request,Weekday; management approval required
+2027-01-28,Thursday,special_request,Weekday; management approval required
+2027-01-29,Friday,available,Preliminary availability; management approval required
+2027-01-30,Saturday,reserved,Fictional existing reservation
+2027-01-31,Sunday,available,Preliminary availability; management approval required
+2027-02-01,Monday,special_request,Weekday; management approval required
+2027-02-02,Tuesday,special_request,Weekday; management approval required
+2027-02-03,Wednesday,special_request,Weekday; management approval required
+2027-02-04,Thursday,special_request,Weekday; management approval required
+2027-02-05,Friday,available,Preliminary availability; management approval required
+2027-02-06,Saturday,available,Preliminary availability; management approval required
+2027-02-07,Sunday,available,Preliminary availability; management approval required
+2027-02-08,Monday,special_request,Weekday; management approval required
+2027-02-09,Tuesday,special_request,Weekday; management approval required
+2027-02-10,Wednesday,special_request,Weekday; management approval required
+2027-02-11,Thursday,special_request,Weekday; management approval required
+2027-02-12,Friday,available,Preliminary availability; management approval required
+2027-02-13,Saturday,reserved,Fictional existing reservation
+2027-02-14,Sunday,available,Preliminary availability; management approval required
+2027-02-15,Monday,special_request,Weekday; management approval required
+2027-02-16,Tuesday,special_request,Weekday; management approval required
+2027-02-17,Wednesday,special_request,Weekday; management approval required
+2027-02-18,Thursday,special_request,Weekday; management approval required
+2027-02-19,Friday,available,Preliminary availability; management approval required
+2027-02-20,Saturday,reserved,Fictional existing reservation
+2027-02-21,Sunday,available,Preliminary availability; management approval required
+2027-02-22,Monday,special_request,Weekday; management approval required
+2027-02-23,Tuesday,special_request,Weekday; management approval required
+2027-02-24,Wednesday,special_request,Weekday; management approval required
+2027-02-25,Thursday,special_request,Weekday; management approval required
+2027-02-26,Friday,available,Preliminary availability; management approval required
+2027-02-27,Saturday,available,Preliminary availability; management approval required
+2027-02-28,Sunday,available,Preliminary availability; management approval required
+2027-03-01,Monday,special_request,Weekday; management approval required
+2027-03-02,Tuesday,special_request,Weekday; management approval required
+2027-03-03,Wednesday,special_request,Weekday; management approval required
+2027-03-04,Thursday,special_request,Weekday; management approval required
+2027-03-05,Friday,available,Preliminary availability; management approval required
+2027-03-06,Saturday,reserved,Fictional existing reservation
+2027-03-07,Sunday,available,Preliminary availability; management approval required
+2027-03-08,Monday,special_request,Weekday; management approval required
+2027-03-09,Tuesday,special_request,Weekday; management approval required
+2027-03-10,Wednesday,special_request,Weekday; management approval required
+2027-03-11,Thursday,special_request,Weekday; management approval required
+2027-03-12,Friday,available,Preliminary availability; management approval required
+2027-03-13,Saturday,available,Preliminary availability; management approval required
+2027-03-14,Sunday,available,Preliminary availability; management approval required
+2027-03-15,Monday,special_request,Weekday; management approval required
+2027-03-16,Tuesday,special_request,Weekday; management approval required
+2027-03-17,Wednesday,special_request,Weekday; management approval required
+2027-03-18,Thursday,special_request,Weekday; management approval required
+2027-03-19,Friday,available,Preliminary availability; management approval required
+2027-03-20,Saturday,available,Preliminary availability; management approval required
+2027-03-21,Sunday,available,Preliminary availability; management approval required
+2027-03-22,Monday,special_request,Weekday; management approval required
+2027-03-23,Tuesday,special_request,Weekday; management approval required
+2027-03-24,Wednesday,special_request,Weekday; management approval required
+2027-03-25,Thursday,special_request,Weekday; management approval required
+2027-03-26,Friday,available,Preliminary availability; management approval required
+2027-03-27,Saturday,reserved,Fictional existing reservation
+2027-03-28,Sunday,available,Preliminary availability; management approval required
+2027-03-29,Monday,special_request,Weekday; management approval required
+2027-03-30,Tuesday,special_request,Weekday; management approval required
+2027-03-31,Wednesday,special_request,Weekday; management approval required
+2027-04-01,Thursday,special_request,Weekday; management approval required
+2027-04-02,Friday,available,Preliminary availability; management approval required
+2027-04-03,Saturday,available,Preliminary availability; management approval required
+2027-04-04,Sunday,available,Preliminary availability; management approval required
+2027-04-05,Monday,special_request,Weekday; management approval required
+2027-04-06,Tuesday,special_request,Weekday; management approval required
+2027-04-07,Wednesday,special_request,Weekday; management approval required
+2027-04-08,Thursday,special_request,Weekday; management approval required
+2027-04-09,Friday,available,Preliminary availability; management approval required
+2027-04-10,Saturday,reserved,Fictional existing reservation
+2027-04-11,Sunday,available,Preliminary availability; management approval required
+2027-04-12,Monday,special_request,Weekday; management approval required
+2027-04-13,Tuesday,special_request,Weekday; management approval required
+2027-04-14,Wednesday,special_request,Weekday; management approval required
+2027-04-15,Thursday,special_request,Weekday; management approval required
+2027-04-16,Friday,available,Preliminary availability; management approval required
+2027-04-17,Saturday,available,Preliminary availability; management approval required
+2027-04-18,Sunday,available,Preliminary availability; management approval required
+2027-04-19,Monday,special_request,Weekday; management approval required
+2027-04-20,Tuesday,special_request,Weekday; management approval required
+2027-04-21,Wednesday,special_request,Weekday; management approval required
+2027-04-22,Thursday,special_request,Weekday; management approval required
+2027-04-23,Friday,available,Preliminary availability; management approval required
+2027-04-24,Saturday,reserved,Fictional existing reservation
+2027-04-25,Sunday,available,Preliminary availability; management approval required
+2027-04-26,Monday,special_request,Weekday; management approval required
+2027-04-27,Tuesday,special_request,Weekday; management approval required
+2027-04-28,Wednesday,special_request,Weekday; management approval required
+2027-04-29,Thursday,special_request,Weekday; management approval required
+2027-04-30,Friday,available,Preliminary availability; management approval required
+2027-05-01,Saturday,available,Preliminary availability; management approval required
+2027-05-02,Sunday,available,Preliminary availability; management approval required
+2027-05-03,Monday,special_request,Weekday; management approval required
+2027-05-04,Tuesday,special_request,Weekday; management approval required
+2027-05-05,Wednesday,special_request,Weekday; management approval required
+2027-05-06,Thursday,special_request,Weekday; management approval required
+2027-05-07,Friday,available,Preliminary availability; management approval required
+2027-05-08,Saturday,reserved,Fictional existing reservation
+2027-05-09,Sunday,available,Preliminary availability; management approval required
+2027-05-10,Monday,special_request,Weekday; management approval required
+2027-05-11,Tuesday,special_request,Weekday; management approval required
+2027-05-12,Wednesday,special_request,Weekday; management approval required
+2027-05-13,Thursday,special_request,Weekday; management approval required
+2027-05-14,Friday,available,Preliminary availability; management approval required
+2027-05-15,Saturday,available,Preliminary availability; management approval required
+2027-05-16,Sunday,available,Preliminary availability; management approval required
+2027-05-17,Monday,special_request,Weekday; management approval required
+2027-05-18,Tuesday,special_request,Weekday; management approval required
+2027-05-19,Wednesday,special_request,Weekday; management approval required
+2027-05-20,Thursday,special_request,Weekday; management approval required
+2027-05-21,Friday,available,Preliminary availability; management approval required
+2027-05-22,Saturday,reserved,Fictional existing reservation
+2027-05-23,Sunday,available,Preliminary availability; management approval required
+2027-05-24,Monday,special_request,Weekday; management approval required
+2027-05-25,Tuesday,special_request,Weekday; management approval required
+2027-05-26,Wednesday,special_request,Weekday; management approval required
+2027-05-27,Thursday,special_request,Weekday; management approval required
+2027-05-28,Friday,available,Preliminary availability; management approval required
+2027-05-29,Saturday,available,Preliminary availability; management approval required
+2027-05-30,Sunday,available,Preliminary availability; management approval required
+2027-05-31,Monday,special_request,Weekday; management approval required
+2027-06-01,Tuesday,special_request,Weekday; management approval required
+2027-06-02,Wednesday,special_request,Weekday; management approval required
+2027-06-03,Thursday,special_request,Weekday; management approval required
+2027-06-04,Friday,available,Preliminary availability; management approval required
+2027-06-05,Saturday,reserved,Fictional existing reservation
+2027-06-06,Sunday,available,Preliminary availability; management approval required
+2027-06-07,Monday,special_request,Weekday; management approval required
+2027-06-08,Tuesday,special_request,Weekday; management approval required
+2027-06-09,Wednesday,special_request,Weekday; management approval required
+2027-06-10,Thursday,special_request,Weekday; management approval required
+2027-06-11,Friday,available,Preliminary availability; management approval required
+2027-06-12,Saturday,available,Preliminary availability; management approval required
+2027-06-13,Sunday,available,Preliminary availability; management approval required
+2027-06-14,Monday,special_request,Weekday; management approval required
+2027-06-15,Tuesday,special_request,Weekday; management approval required
+2027-06-16,Wednesday,special_request,Weekday; management approval required
+2027-06-17,Thursday,special_request,Weekday; management approval required
+2027-06-18,Friday,available,Preliminary availability; management approval required
+2027-06-19,Saturday,reserved,Fictional existing reservation
+2027-06-20,Sunday,available,Preliminary availability; management approval required
+2027-06-21,Monday,special_request,Weekday; management approval required
+2027-06-22,Tuesday,special_request,Weekday; management approval required
+2027-06-23,Wednesday,special_request,Weekday; management approval required
+2027-06-24,Thursday,special_request,Weekday; management approval required
+2027-06-25,Friday,available,Preliminary availability; management approval required
+2027-06-26,Saturday,reserved,Fictional existing reservation
+2027-06-27,Sunday,available,Preliminary availability; management approval required
+2027-06-28,Monday,special_request,Weekday; management approval required
+2027-06-29,Tuesday,special_request,Weekday; management approval required
+2027-06-30,Wednesday,special_request,Weekday; management approval required
