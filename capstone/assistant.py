@@ -5,8 +5,8 @@ customer chat page (app.py), the management page (management.py) and the
 tests (run_tests.py).
 
 Course techniques
-  - Prompt engineering: SYSTEM_PROMPT sets the role, the rules, and the six
-    booking details to collect. Replies are in the customer's language
+  - Prompt engineering: SYSTEM_PROMPT sets the role, the rules, and the seven
+    booking details to collect (including the event start time). Replies are in the customer's language
     (English or Spanish).
   - RAG with a vector database: the Markdown documents in hacienda-docs/ are
     split into short passages and stored in Chroma (capstone/chroma-db/,
@@ -16,9 +16,10 @@ Course techniques
       check_date     looks up one date in booking-calendar.csv
       estimate_cost  package price + extra hours, 25% deposit, midnight rule
       save_inquiry   saves a booking inquiry as "pending" for management
-  - Guardrails in code: at most 150 guests; events must end by midnight;
-    reserved dates cannot be requested; every inquiry is saved as "pending";
-    only management.py can approve, and never two events on one date.
+  - Guardrails in code: at most 150 guests; events must end by midnight, and
+    an inquiry needs a valid start time to be saved or approved; reserved dates
+    cannot be requested; every inquiry is saved as "pending"; only
+    management.py can approve, and never two events on one date.
 
 Every customer request appends one JSON line to capstone/runs/log.jsonl with
 exactly seven fields: timestamp, model, input, output, input_tokens,
@@ -84,9 +85,11 @@ never promise or hold a date.
 - estimate_cost: whenever you give a total, an extra-hours cost, a deposit, or a \
 balance. Never do the arithmetic yourself. Extra hours need a start time so the \
 midnight rule can be checked; ask for one if the customer has not given it.
-- save_inquiry: only after the customer has given all six required details (full name, \
-phone number, email address, event type, event date, and guest count). Read back the \
-details, then call it once. Never call it with made-up or placeholder details.
+- save_inquiry: only after the customer has given all seven required details (full name, \
+phone number, email address, event type, event date, guest count, and event start time). \
+If the start time is missing, ask for it before saving; never guess or assume one. \
+Convert it to 24-hour HH:MM. Read back the details, then call it once. Never call it \
+with made-up or placeholder details.
 
 Rules you must always follow
 - Only management can approve and confirm a reservation. Never say a reservation is \
@@ -94,7 +97,8 @@ confirmed, booked, approved, or guaranteed. A saved inquiry is pending managemen
 - You cannot take payments, change the calendar, or send anything outside this chat.
 - The maximum is 150 guests, without exceptions. Guest counts above a package's \
 included guests need a management quote; there is no approved price per extra guest.
-- All events must end by midnight. Setup and cleaning time are separate from event hours.
+- All events must end by midnight, counting the package's event hours plus any extra \
+hours from the start time. Setup and cleaning time are separate from event hours.
 - Monday through Thursday need special management approval. Dates outside January to \
 June 2027 are not on the calendar and must be referred to management.
 - Cancellation refunds beyond the nonrefundable deposit, rescheduling, and payment \
@@ -161,9 +165,10 @@ TOOLS = [
         "name": "save_inquiry",
         "description": (
             "Save the customer's booking inquiry for management review. Call only after the "
-            "customer has given all six required details. This does NOT confirm or approve "
-            "anything: the inquiry is saved with status pending. Returns an error if a detail "
-            "breaks a venue rule (over 150 guests, reserved date, past date, ends after midnight)."
+            "customer has given all seven required details, including the event start time. "
+            "This does NOT confirm or approve anything: the inquiry is saved with status pending. "
+            "Returns an error if a detail is missing or breaks a venue rule (over 150 guests, "
+            "reserved date, past date, no valid start time, ends after midnight)."
         ),
         "strict": True,
         "input_schema": {
@@ -176,8 +181,9 @@ TOOLS = [
                 "event_date": {"type": "string", "description": "YYYY-MM-DD"},
                 "guest_count": {"type": "integer"},
                 "start_time": {
-                    "type": ["string", "null"],
-                    "description": "Event start time in 24-hour HH:MM, or null if not given",
+                    "type": "string",
+                    "description": "Event start time in 24-hour HH:MM (e.g. 16:00), as given by the "
+                                   "customer. Required: ask the customer if it is missing.",
                 },
                 "extra_hours": {"type": "integer", "description": "Additional event hours, 0 if none"},
                 "language": {"type": "string", "enum": ["en", "es"], "description": "Customer's language"},
@@ -372,6 +378,25 @@ def fmt_time(hours):
     return f"{h:02d}:{m:02d}"
 
 
+def schedule_problem(event_type, start_time, extra_hours):
+    """Return an error string unless the inquiry has a valid HH:MM start time and ends by midnight.
+
+    Used by save_inquiry and by management approval (set_status), so an inquiry
+    can neither be saved nor approved without a checked start time.
+    """
+    package = PACKAGES.get(event_type)
+    if package is None:
+        return f"unknown event type '{event_type}'"
+    if not isinstance(start_time, str) or not start_time.strip():
+        return "a start time (24-hour HH:MM) is required to check the midnight closing rule"
+    start = parse_start(start_time)
+    if start is None:
+        return "the start time must be 24-hour HH:MM"
+    if not isinstance(extra_hours, int) or extra_hours < 0:
+        return "extra hours must be 0 or more"
+    return midnight_check(package, start, extra_hours)
+
+
 def midnight_check(package, start_hours, extra_hours):
     """Return an error string if the event would end after midnight, else None."""
     total_hours = package["event_hours"] + extra_hours
@@ -483,13 +508,8 @@ def tool_save_inquiry(details, dry_run=False):
         if status == "reserved":
             problems.append(f"{d.isoformat()} is reserved; ask the customer to choose another date")
     extra = details.get("extra_hours") or 0
-    start = parse_start(details.get("start_time"))
-    if details.get("start_time") and start is None:
-        problems.append("the start time must be 24-hour HH:MM")
-    if extra and start is None:
-        problems.append("extra hours need a start time to check the midnight closing rule")
-    if package and start is not None:
-        problem = midnight_check(package, start, extra)
+    if package:
+        problem = schedule_problem(details.get("event_type"), details.get("start_time"), extra)
         if problem:
             problems.append(problem)
     if problems:
@@ -549,6 +569,10 @@ def set_status(inquiry_id, new_status, manager_note=""):
             raise ValueError(f"{record['event_date']} is reserved on the booking calendar.")
         if not isinstance(record.get("guest_count"), int) or record["guest_count"] > MAX_GUESTS:
             raise ValueError(f"Guest count is over the maximum of {MAX_GUESTS}.")
+        problem = schedule_problem(record.get("event_type"), record.get("start_time"),
+                                   record.get("extra_hours") or 0)
+        if problem:
+            raise ValueError(f"Cannot approve: {problem.rstrip('.')}.")
     path = INQUIRIES_DIR / record.pop("_file")
     record.update(status=new_status, decided_at=datetime.now().isoformat(timespec="seconds"),
                   manager_note=manager_note.strip())

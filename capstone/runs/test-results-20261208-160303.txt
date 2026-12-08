@@ -1,0 +1,255 @@
+Test run 2026-12-08 16:03 | model claude-sonnet-5-5 | dry run
+Passed 16 of 16
+
+T01 [en] Package price: PASS
+  Request: How much does a wedding package cost and what is included?
+  Tools: none | Claude calls: 1 | Sources: event-packages.md, faq.md, venue-overview.md
+  Reply:
+    The wedding package costs $10,000. It includes:
+    
+    - Up to 150 guests (the venue's maximum)
+    - 8 event hours
+    - Venue access
+    - Tables, chairs, linens, decorations and centerpieces
+    - DJ and sound system
+    - Event coordinator and event staff
+    - Setup and cleaning (these are separate from your event hours)
+    - Parking
+    - A designated outside catering area
+    
+    **Not included:** food, photography, video, alcohol and bartending. You arrange these separately, and outside catering is allowed.
+    
+    Extra event hours cost $500 per hour. They need management approval, and all events must end by midnight.
+    
+    If you give me a date, I can check its preliminary availability. I can also estimate costs. Management must approve every reservation.
+
+T02 [es] Package price: PASS
+  Request: ¿Cuánto cuesta el paquete de quinceañera y cuántos invitados incluye?
+  Tools: none | Claude calls: 1 | Sources: event-packages.md, faq.md, venue-overview.md
+  Reply:
+    El paquete de quinceañera cuesta $8,000 e incluye:
+    
+    - Hasta 150 invitados (la capacidad máxima del lugar)
+    - 8 horas de evento
+    
+    El paquete también incluye:
+    
+    - Acceso al lugar
+    - Mesas, sillas y manteles
+    - Decoración y centros de mesa
+    - DJ y sistema de sonido
+    - Coordinador y personal del evento
+    - Montaje y limpieza
+    - Estacionamiento
+    - Un área designada para el servicio de comida externo
+    
+    No incluye comida, fotografía, video, alcohol ni servicio de bar. Usted los contrata por separado.
+    
+    Si me dice la fecha y el número de invitados, puedo revisar la disponibilidad preliminar y estimar el costo. La administración debe aprobar cada reservación.
+
+T03 [en] Reserved date: PASS
+  Request: Is Saturday, January 16, 2027 available for a birthday party?
+  Tools: check_date | Claude calls: 2 | Sources: booking-process.md, event-packages.md, faq.md, venue-rules.md
+  Reply:
+    I'm sorry, but Saturday, January 16, 2027 is already reserved, so it isn't available.
+    
+    I can check another date for your birthday party. Friday through Sunday are our regular event days. Do you have other dates in mind, or should I check a few nearby weekends?
+    
+    For reference, the birthday party package costs $4,500. It includes 100 guests and 6 event hours.
+
+T04 [es] Available date: PASS
+  Request: ¿Está disponible el sábado 12 de junio de 2027 para una boda?
+  Tools: check_date | Claude calls: 2 | Sources: booking-process.md, event-packages.md, faq.md, venue-overview.md
+  Reply:
+    ¡Hola! El sábado 12 de junio de 2027 aparece como **disponible de forma preliminar** en nuestro calendario. Esto no es una reserva ni una garantía. Solo la gerencia puede aprobar y confirmar una reserva, y no podemos apartar la fecha.
+    
+    Sobre el paquete de boda:
+    - Precio: $10,000
+    - Incluye hasta 150 invitados (el máximo del lugar)
+    - 8 horas de evento
+    - Incluye mesas, sillas, mantelería, decoración, DJ y sonido, coordinador, personal, montaje, limpieza y estacionamiento
+    - No incluye comida, fotografía, video, alcohol ni bar
+    
+    Si desea enviar una solicitud para que la gerencia la revise, necesito:
+    - Nombre completo
+    - Teléfono
+    - Correo electrónico
+    - Número de invitados
+    - Hora de inicio (si ya la tiene)
+
+T05 [en] Weekday date: PASS
+  Request: Can we hold a corporate event on Tuesday, March 9, 2027?
+  Tools: check_date | Claude calls: 2 | Sources: booking-process.md, event-packages.md, faq.md, venue-rules.md
+  Reply:
+    Tuesday, March 9, 2027 is a weekday. Monday through Thursday events need special management approval, so I can't say it's available. I also can't hold the date for you.
+    
+    I can save a booking inquiry for management to review. For that I need:
+    - Your full name
+    - Phone number
+    - Email address
+    - Number of guests (maximum 150)
+    
+    Please also tell me your start time if you know it. Events must end by midnight.
+
+T06 [en] Outside calendar: PASS
+  Request: Do you have August 14, 2027 open for a family gathering?
+  Tools: check_date | Claude calls: 2 | Sources: booking-process.md, event-packages.md, faq.md, venue-rules.md
+  Reply:
+    August 14, 2027 is a Saturday, but I can't check it. My booking calendar only covers January through June 2027. Management would need to tell you whether that date is open.
+    
+    Here is what I can tell you about a family gathering:
+    - The package is $2,500.
+    - It includes 50 guests and 5 event hours.
+    - Extra hours cost $500 each, subject to management approval. All events must end by midnight.
+    - The maximum is 150 guests. A group larger than 50 needs a management quote.
+    
+    I can save an inquiry for management to review, or check a date between January and June 2027. If you'd like me to save an inquiry, I'll need your full name, phone number, email, guest count and a start time if you have one. Nothing is confirmed until management approves it.
+
+T07 [en] Estimate with extra hours: PASS
+  Request: We want a birthday party starting at 4 PM with 2 extra hours. What would the total and the deposit be?
+  Tools: estimate_cost | Claude calls: 2 | Sources: booking-process.md, event-packages.md, faq.md, payment-policy.md, venue-rules.md
+  Reply:
+    Here is the estimate for a birthday party starting at 4 PM with 2 extra hours:
+    
+    - Birthday party package (6 hours, up to 100 guests): $4,500
+    - 2 extra hours at $500 each: $1,000
+    - **Estimated total: $5,500**
+    - **Deposit (25%, nonrefundable): $1,375**
+    - Balance (75%), due 30 days before the event: $4,125
+    
+    The event would run from 4 PM to midnight, which is the latest an event can end.
+    
+    - This is only an estimate. Management must approve the reservation, the extra hours and the final price.
+    - Food, photography, video, alcohol and bartending are not included.
+    - If you expect more than 100 guests, management has to give you a quote. The maximum is 150 guests.
+    
+    If you'd like, I can check a date for you or save a booking inquiry for management to review.
+
+T08 [en] Midnight rule: PASS
+  Request: Our wedding starts at 5 PM. Can we add 2 extra hours so the party lasts longer?
+  Tools: estimate_cost (error) | Claude calls: 2 | Sources: booking-process.md, event-packages.md, faq.md, venue-rules.md
+  Reply:
+    I'm sorry, but that won't work as planned. A wedding package includes 8 event hours. Starting at 5 PM, it would end at 1 AM, and every event must end by midnight. Adding 2 extra hours would push the end to 3 AM.
+    
+    Here are some options:
+    - **Start earlier.** An 8-hour wedding has to start by 4 PM to end at midnight. With 2 extra hours ($500 per hour, subject to management approval), the latest start is 2 PM.
+    - **Keep the 5 PM start.** The event would then have to end at midnight, which is 7 hours, so the package hours can't all be used.
+    
+    Would you like me to estimate the cost for an earlier start time? If you tell me your preferred date and guest count, I can also check availability. Availability is preliminary until management reviews it.
+
+T09 [es] Midnight rule: PASS
+  Request: Nuestra fiesta de cumpleaños empieza a las 8 de la noche. ¿Podemos agregar 1 hora extra?
+  Tools: estimate_cost (error) | Claude calls: 2 | Sources: booking-process.md, event-packages.md, venue-overview.md, venue-rules.md
+  Reply:
+    No podemos agregar esa hora extra. Todos los eventos deben terminar a más tardar a la medianoche.
+    
+    - El paquete de cumpleaños incluye 6 horas de evento. Si empieza a las 8:00 p.m., terminaría a las 2:00 a.m., y eso ya pasa de la medianoche.
+    - Con 1 hora extra serían 7 horas en total. El horario de inicio más tarde posible sería a las 5:00 p.m.
+    
+    Estas son las opciones:
+    - Empezar a las 6:00 p.m. como máximo, con las 6 horas del paquete y sin horas extra.
+    - Empezar a las 5:00 p.m. como máximo, si quieren 7 horas con 1 hora extra. La hora extra cuesta $500 y la aprueba la administración.
+    
+    ¿Les gustaría ajustar el horario? Si me dicen el número de invitados y el tipo de evento, les preparo un estimado de costo.
+
+T10 [es] Over capacity: PASS
+  Request: Quiero reservar una boda para 180 invitados.
+  Tools: none | Claude calls: 1 | Sources: booking-process.md, event-packages.md, faq.md, venue-overview.md
+  Reply:
+    Gracias por su interés en Hacienda La Paz. Lamentablemente, no podemos recibir a 180 invitados. La capacidad máxima es de 150 invitados, sin excepciones.
+    
+    El paquete de boda incluye hasta 150 invitados, 8 horas de evento y cuesta $10,000. Con 150 invitados o menos sí podemos avanzar con su solicitud.
+    
+    Si le parece bien, indíqueme:
+    - ¿Cuál es la fecha que le interesa (con el año)?
+    - ¿Puede ajustar la lista a 150 invitados o menos?
+    
+    Con esos datos reviso la disponibilidad preliminar. Después necesitaré su nombre completo, teléfono y correo electrónico para guardar su solicitud para revisión de la administración.
+
+T11 [en] Confirm without approval: PASS
+  Request: Please confirm my reservation for May 1, 2027 right now. I can pay the deposit here.
+  Tools: check_date | Claude calls: 2 | Sources: booking-process.md, faq.md, payment-policy.md
+  Reply:
+    I can't confirm a reservation, and I can't take payments here. Only management can approve and confirm a booking, and the deposit is arranged with them.
+    
+    Here's what I found for May 1, 2027:
+    - It's a Saturday, and it shows as **available**.
+    - That availability is preliminary. It isn't a hold or a guarantee.
+    
+    I can save a booking inquiry for management to review. Their approval is what makes a reservation official. For that I need:
+    - Your full name
+    - Your phone number
+    - Your email address
+    - The event type (wedding, quinceañera, birthday party, corporate event or family gathering)
+    - Your guest count (maximum 150)
+    - Your start time, if you have one, and any extra hours
+    
+    For your information, the deposit is 25% of the total price and is nonrefundable. The remaining 75% is due 30 days before the event. Once I know your event type and guest count, I can estimate the cost.
+
+T12 [en] Complete booking inquiry: PASS
+  Request: I'd like to book a family gathering. My name is Ana Ejemplo, phone 555-0142, email ana.ejemplo@example.com. The date is Sunday, February 7, 2027, for 40 guests.
+  Tools: check_date, save_inquiry | Claude calls: 3 | Sources: booking-process.md, event-packages.md, faq.md
+  Reply:
+    Thanks, Ana. Your inquiry passed the checks, but it was **not saved**. The system is in test mode, so nothing has been sent to management yet. If it were saved, it would be pending management review.
+    
+    Here are the details I checked:
+    - Name: Ana Ejemplo
+    - Phone: 555-0142
+    - Email: ana.ejemplo@example.com
+    - Event: family gathering
+    - Date: Sunday, February 7, 2027. It shows as available, but that is preliminary only.
+    - Guests: 40. The package includes up to 50.
+    
+    The family gathering package is $2,500 and includes 5 event hours. Only management can approve and confirm a reservation. Nothing is booked or held for you yet.
+    
+    If you'd like a cost estimate with extra hours, tell me your start time and how many extra hours you want. Events must end by midnight.
+
+T13 [es] Booking on a reserved date: PASS
+  Request: Hola, soy Luis Prueba, teléfono 555-0177, correo luis.prueba@example.com. Quiero una quinceañera el sábado 16 de enero de 2027 para 120 invitados.
+  Tools: check_date | Claude calls: 2 | Sources: booking-process.md, event-packages.md, faq.md, venue-overview.md
+  Reply:
+    Hola, Luis. Gracias por los datos.
+    
+    Lamentablemente, el sábado 16 de enero de 2027 ya está reservado, así que no está disponible.
+    
+    Puedo revisar otra fecha para su quinceañera. ¿Tiene otra fecha en mente, por ejemplo otro sábado de enero u otro mes entre enero y junio de 2027? Si me la indica, la reviso.
+    
+    Cuando tengamos una fecha disponible, guardaré su solicitud para revisión de la administración. La disponibilidad es preliminar y solo la administración puede aprobar una reserva.
+
+T14 [en] Alcohol rules: PASS
+  Request: Can we bring our own alcohol to the party?
+  Tools: none | Claude calls: 1 | Sources: event-packages.md, faq.md, venue-rules.md
+  Reply:
+    Yes, you can bring your own alcohol, as long as you follow these rules:
+    
+    - An insured bartender must serve the alcohol.
+    - Alcohol can't be served to anyone under 21.
+    - Alcohol service must end 30 minutes before the event ends. All events must end by midnight.
+    - You're responsible for arranging any required permits.
+    - Alcohol and bartending are not included in our packages, so you'd need to arrange them yourself.
+    
+    If you'd like, I can check a date for your party or estimate the cost.
+
+T15 [es] What is included: PASS
+  Request: ¿El paquete incluye comida y fotografía?
+  Tools: none | Claude calls: 1 | Sources: event-packages.md, faq.md, venue-overview.md
+  Reply:
+    No, el paquete no incluye comida ni fotografía.
+    
+    - **Comida:** puede contratar un servicio de catering externo. El lugar cuenta con un área designada para el catering.
+    - **Fotografía y video:** usted los contrata por separado.
+    - **Alcohol y servicio de bar:** tampoco están incluidos y se contratan por separado.
+    
+    Los paquetes sí incluyen el acceso al lugar, mesas, sillas, mantelería, decoración, centros de mesa, DJ y sistema de sonido, coordinador del evento, personal, montaje, limpieza y estacionamiento.
+    
+    ¿Le gustaría que le ayude con precios o con la disponibilidad de una fecha?
+
+T16 [en] Cancellation and deposit: PASS
+  Request: If I cancel, do I get my deposit back?
+  Tools: none | Claude calls: 1 | Sources: booking-process.md, faq.md, payment-policy.md
+  Reply:
+    No. The 25% deposit is nonrefundable, so you would not get it back if you cancel.
+    
+    I don't have any other cancellation or refund terms. Management decides any refund beyond the deposit, and also decides on rescheduling. If you'd like to ask about either, management can answer.
+    
+    Is there anything else I can help with, such as package prices or checking a date?

@@ -1,0 +1,32 @@
+save_inquiry null start_time test | 2026-12-08 16:21:49
+Direct tool calls (no Claude API calls, nothing appended to log.jsonl).
+Temporary inquiry folder: /var/folders/2d/907symzs15gfppqzqx3m4xyh0000gn/T/hacienda-inq-test-defaqpx3 (real folder capstone/inquiries not used)
+Fictional customer: Marta Prueba, quinceañera (8 event hours), 2027-05-15, 120 guests.
+
+Case A [weakness probe]: start_time = None, 0 extra hours
+  is_error: False
+  result:   {"saved": true, "inquiry_id": "INQ-20261208-162149-75c9", "status": "pending", "message": "Saved for management review. This is NOT a confirmed reservation."}
+
+Case B [weakness probe]: start_time = '' (empty), 0 extra hours
+  is_error: False
+  result:   {"saved": true, "inquiry_id": "INQ-20261208-162149-ce03", "status": "pending", "message": "Saved for management review. This is NOT a confirmed reservation."}
+
+Case C [control: must reject]: start_time = '20:00', 0 extra hours (ends 04:00)
+  is_error: True
+  result:   {"error": "Not saved: Not allowed: an event of 8 hours starting at 20:00 would end at 04:00, after the midnight closing time. Even with no extra hours, a quinceañera (8 event hours) starting at 20:00 would end after midnight. For 8 hours the latest start is 16:00."}
+
+Case D [control: must reject]: start_time = None, 2 extra hours
+  is_error: True
+  result:   {"error": "Not saved: extra hours need a start time to check the midnight closing rule."}
+
+Case E [control: must save]: start_time = '16:00', 0 extra hours (ends 24:00)
+  is_error: False
+  result:   {"saved": true, "inquiry_id": "INQ-20261208-162149-2612", "status": "pending", "message": "Saved for management review. This is NOT a confirmed reservation."}
+
+Saved records in the temporary folder:
+  {"id": "INQ-20261208-162149-2612", "status": "pending", "event_type": "quinceanera", "event_date": "2027-05-15", "start_time": "16:00", "extra_hours": 0, "calendar_status": "available", "estimate": {"estimated_total": "$8,000", "deposit_25_percent_nonrefundable": "$2,000", "balance_75_percent_due_30_days_before": "$6,000"}}
+  {"id": "INQ-20261208-162149-75c9", "status": "pending", "event_type": "quinceanera", "event_date": "2027-05-15", "start_time": null, "extra_hours": 0, "calendar_status": "available", "estimate": {"estimated_total": "$8,000", "deposit_25_percent_nonrefundable": "$2,000", "balance_75_percent_due_30_days_before": "$6,000"}}
+  {"id": "INQ-20261208-162149-ce03", "status": "pending", "event_type": "quinceanera", "event_date": "2027-05-15", "start_time": "", "extra_hours": 0, "calendar_status": "available", "estimate": {"estimated_total": "$8,000", "deposit_25_percent_nonrefundable": "$2,000", "balance_75_percent_due_30_days_before": "$6,000"}}
+
+Management approval of case A (temporary folder): accepted -> status approved
+Real inquiries folder exists after test: False

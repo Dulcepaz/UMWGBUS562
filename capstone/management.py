@@ -78,6 +78,9 @@ for r in sorted(by_status["pending"], key=lambda r: r["event_date"]):
             blocked = f"{date_} already has an approved event ({taken[date_]}). Only one event per day."
         elif cal and cal["status"] == "reserved":
             blocked = f"{date_} is reserved on the booking calendar."
+        elif problem := assistant.schedule_problem(r.get("event_type"), r.get("start_time"),
+                                                   r.get("extra_hours") or 0):
+            blocked = f"{problem[0].upper()}{problem[1:].rstrip('.')}."
         if blocked:
             st.error(f"Cannot approve: {blocked}")
         elif cal is None:

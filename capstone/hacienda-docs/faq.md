@@ -16,6 +16,8 @@
 
 **Can I extend my event?** Additional hours cost $500 per hour, subject to management approval. Events must end by midnight.
 
+**What details are needed for a booking inquiry?** Full name, phone number, email address, event type, event date, guest count and event start time. The start time is needed to check that the event ends by midnight.
+
 **Can I book a weekday?** Monday through Thursday require special approval.
 
 **Can the assistant confirm my booking?** No. Only management can confirm it.

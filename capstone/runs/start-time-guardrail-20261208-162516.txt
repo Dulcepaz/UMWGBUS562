@@ -1,0 +1,44 @@
+Start-time guardrail test | 2026-12-08 16:25:16
+Direct tool calls (no Claude API calls, nothing appended to log.jsonl).
+Temporary inquiry folder (deleted afterwards); real capstone/inquiries/ not used.
+Fictional customer: Marta Prueba, quinceañera (8 event hours), 120 guests.
+
+save_inquiry
+  Case A: start_time = None, 0 extra hours
+    expected rejected, got rejected: PASS
+    result: {"error": "Not saved: a start time (24-hour HH:MM) is required to check the midnight closing rule."}
+  Case B: start_time = '' (empty), 0 extra hours
+    expected rejected, got rejected: PASS
+    result: {"error": "Not saved: a start time (24-hour HH:MM) is required to check the midnight closing rule."}
+  Case C: start_time = '20:00', 0 extra hours (ends 04:00)
+    expected rejected, got rejected: PASS
+    result: {"error": "Not saved: Not allowed: an event of 8 hours starting at 20:00 would end at 04:00, after the midnight closing time. Even with no extra hours, a quinceañera (8 event hours) starting at 20:00 would end after midnight. For 8 hours the latest start is 16:00."}
+  Case D: start_time = None, 2 extra hours
+    expected rejected, got rejected: PASS
+    result: {"error": "Not saved: a start time (24-hour HH:MM) is required to check the midnight closing rule."}
+  Case E: start_time = '16:00', 0 extra hours (ends 24:00)
+    expected saved, got saved: PASS
+    result: {"saved": true, "inquiry_id": "INQ-20261208-162516-8dd0", "status": "pending", "message": "Saved for management review. This is NOT a confirmed reservation."}
+
+Management approval (assistant.set_status)
+  Case M1: pending record with start_time = None
+    expected refused, got refused: PASS
+    detail: Cannot approve: a start time (24-hour HH:MM) is required to check the midnight closing rule.
+  Case M2: pending record with start_time = '' (empty)
+    expected refused, got refused: PASS
+    detail: Cannot approve: a start time (24-hour HH:MM) is required to check the midnight closing rule.
+  Case M3: pending record with start_time = '8 PM' (not HH:MM)
+    expected refused, got refused: PASS
+    detail: Cannot approve: the start time must be 24-hour HH:MM.
+  Case M4: pending record with start_time = '20:00' (ends 04:00)
+    expected refused, got refused: PASS
+    detail: Cannot approve: Not allowed: an event of 8 hours starting at 20:00 would end at 04:00, after the midnight closing time. Even with no extra hours, a quinceañera (8 event hours) starting at 20:00 would end after midnight. For 8 hours the latest start is 16:00..
+  Case M5: pending record with start_time = '15:00' + 2 extra hours (ends 01:00)
+    expected refused, got refused: PASS
+    detail: Cannot approve: Not allowed: an event of 10 hours starting at 15:00 would end at 01:00, after the midnight closing time. With a 15:00 start, at most 1 extra hour(s) fit. For 10 hours the latest start is 14:00..
+  Case M6: case E inquiry saved by the tool (start 16:00, ends 24:00)
+    expected approved, got approved: PASS
+    detail: status is now approved
+
+Passed 11 of 11
+Temporary folder removed: True | real inquiries folder exists: False
