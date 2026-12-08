@@ -5,8 +5,9 @@ Run from the top of the repository, as a separate app from the customer page:
 
 Management reviews booking inquiries saved by the assistant and marks each one
 approved or declined. Only this page can approve, and assistant.set_status
-refuses to approve two events on the same date or a date that is reserved on
-the booking calendar. The page refuses to start unless Streamlit is bound to
+refuses to approve two events on the same date, a date that is reserved on
+the booking calendar, or an inquiry without a valid start time or that would
+end after midnight (the Approve button is disabled for these, with the reason). The page refuses to start unless Streamlit is bound to
 this computer (127.0.0.1 / localhost). It has no login: it is for local use only.
 """
 
