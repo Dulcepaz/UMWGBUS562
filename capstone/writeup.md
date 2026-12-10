@@ -68,11 +68,11 @@ I can't take payments or send anything outside this chat. Is there anything else
 
 Failed run: 2026-12-06T23:17:26
 
-What went wrong:The assistant accepted a booking request without asking for the start time. Without the start time, It could not check if the event would end before midnight. 
+What went wrong: The assistant accepted a booking request without asking for the start time. Without the start time, It could not check if the event would end before midnight. 
 
 How I fixed it: I added a guardrail that requires the customer to provide a start time before the assistant can save the booking request. I also updated the business rules and management approval process. 
 
 Fixed run: 2026-12-08T17:45:58
 
-What happened after the fix: I tested the same request again. This time, the assistant asked the customer for th start time and did not save the booking request. The guardrail worked as expected. 
+What happened after the fix: I tested the same request again. This time, the assistant asked the customer for the start time and did not save the booking request. The guardrail worked as expected. 
 
