@@ -1,6 +1,8 @@
 # Capstone – Hacienda La Paz Event Booking Assistant
 
-A bilingual (English/Spanish) customer assistant for **Hacienda La Paz**, a fictional ranch-style event venue (GBUS 562 capstone). Customers ask about packages, prices, dates, rules and payments, and can leave a booking inquiry. Management reviews every inquiry on a separate page, and only management can approve a reservation.
+## What It Does
+
+This is a chat assistant for **Hacienda La Paz**, a made-up ranch-style event venue (GBUS 562 capstone). Customers can write in English or Spanish. They can ask about event packages, prices, open dates, venue rules and payments, and get clear answers taken from the venue's own documents. The assistant checks the calendar, works out the estimated cost and deposit, and collects seven booking details: name, phone, email, event type, date, number of guests and start time. Then it saves the request as pending. It never confirms a booking by itself. Managers use a separate page to review each request and approve or decline it.
 
 > All business information, calendar data and customer details are fictional. Use only made-up names and contact details.
 
@@ -115,5 +117,8 @@ T17 asks for a price for 120 guests on a family gathering package that includes 
 - **Dry runs:** automated tests never write inquiry files; saving and approval are covered only by the direct guardrail test.
 - **Prototype:** the management page has no login and runs only on the local computer.
 
-## Demo Video
+## Demo
+
+![Customer chat page: the assistant answers a question about a family gathering for 40 guests](demo.png)
+
 [Watch the Hacienda La Paz AI Event Booking Assistant Demo](Demo.mov)
