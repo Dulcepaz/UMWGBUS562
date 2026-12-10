@@ -27,11 +27,17 @@ A bilingual (English/Spanish) customer assistant for **Hacienda La Paz**, a fict
 | `runs/` | Test results, `log.jsonl` (one line per Claude request) and the manual review report |
 | `proposal.md` | Original project proposal |
 
-## How to run
+## How to Run
 
 Run from the top of the repository. The Anthropic API key is read at run time from `API-Key.txt` in the folder above the repository; it is never stored in the repository.
 
 ```bash
+# Create the virtual environment (Python 3.13)
+python3.13 -m venv .venv
+
+# Install the requirements
+.venv/bin/python -m pip install -r capstone/requirements.txt
+
 # Customer page
 .venv/bin/streamlit run capstone/app.py --server.address 127.0.0.1 --server.port 8501
 
