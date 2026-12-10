@@ -108,3 +108,6 @@ T17 asks for a price for 120 guests on a family gathering package that includes 
 - **Extra-guest note not saved:** a saved inquiry keeps the estimated total but not the note that extra guests need a management quote. The management page shows its own warning, but the saved record does not.
 - **Dry runs:** automated tests never write inquiry files; saving and approval are covered only by the direct guardrail test.
 - **Prototype:** the management page has no login and runs only on the local computer.
+
+## Demo Video
+[Watch the Hacienda La Paz AI Event Booking Assistant Demo](Demo.mov)
